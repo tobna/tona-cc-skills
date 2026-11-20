@@ -27,6 +27,7 @@ For example:
 - for anything that touches `.bib` files or deals with citations in `.tex` files, use the `papis-latex` skill
 - for all writing suggestions use the `paper-writing` skills
 - when reading or editing any marimo notebook, load the marimo skill
+- when creating, updating, or judging a data visualization or any type of plot, load the `tufte-vdqi` skill.
 
 This is not an exhaustive list. Always load **all** relevant skills for _any_ task!
 
