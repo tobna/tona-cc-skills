@@ -1,23 +1,51 @@
 #!/usr/bin/env bash
-# Add the marketplaces and install the Claude Code plugins I use.
-# Idempotent — safe to re-run. Restart Claude Code afterward to load them.
+# Install the Claude Code plugins I use. Idempotent — safe to re-run.
+# Restart Claude Code afterward to load them.
+#
+# Only plugins that need Claude Code machinery live here. The skill-bearing
+# "plugins" (ponytail, tufte-vdqi, humanizer, frontend-design,
+# andrej-karpathy-skills) moved to skills-lock.json, installed globally via the
+# `skills` CLI into ~/.agents/skills so every agent sees them. This script
+# uninstalls their plugin-store copies so Claude Code doesn't see each skill
+# twice (plugin store + ~/.claude/skills symlink).
 set -euo pipefail
 
 marketplaces=(
   anthropics/claude-plugins-official
-  forrestchang/andrej-karpathy-skills
-  DietrichGebert/ponytail
-  gnurio/tufte-vdqi-plugin
-  blader/humanizer
 )
 plugins=(
   pyright-lsp@claude-plugins-official
+)
+
+# Migrated to skills-lock.json — remove store copies and their marketplaces.
+removed=(
   frontend-design@claude-plugins-official
   andrej-karpathy-skills@karpathy-skills
   ponytail@ponytail
   tufte-vdqi@tufte-vdqi-marketplace
   humanizer@humanizer
 )
+removed_marketplaces=(
+  karpathy-skills
+  ponytail
+  tufte-vdqi-marketplace
+  humanizer
+)
+
+for p in "${removed[@]}"; do
+  if out="$(claude plugin uninstall "$p" -s user </dev/null 2>&1)"; then
+    echo "uninstalled $p (moved to skills-lock.json)"
+  else
+    echo "$out"
+  fi
+done
+for m in "${removed_marketplaces[@]}"; do
+  if out="$(claude plugin marketplace remove "$m" </dev/null 2>&1)"; then
+    echo "removed marketplace: $m"
+  else
+    echo "$out"
+  fi
+done
 
 for m in "${marketplaces[@]}"; do
   echo "marketplace: $m"

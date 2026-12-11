@@ -19,11 +19,26 @@
       "skillPath": "skills/find-skills/SKILL.md",
       "computedHash": "781bd6d3f9b19f8c9af6b53d8d0e4876d0183841b565db34ca7092ffa412d111"
     },
+    "frontend-design": {
+      "source": "anthropics/claude-plugins-official",
+      "sourceType": "github",
+      "skillPath": "plugins/frontend-design/skills/frontend-design/SKILL.md"
+    },
+    "humanizer": {
+      "source": "blader/humanizer",
+      "sourceType": "github",
+      "skillPath": "SKILL.md"
+    },
     "jupyter-to-marimo": {
       "source": "marimo-team/skills",
       "sourceType": "github",
       "skillPath": "skills/jupyter-to-marimo/SKILL.md",
       "computedHash": "08a26b09bb992d3056fe8fe30bf29cd11b89dd1539f8bb298b8d85ca728b15c2"
+    },
+    "karpathy-guidelines": {
+      "source": "multica-ai/andrej-karpathy-skills",
+      "sourceType": "github",
+      "skillPath": "skills/karpathy-guidelines/SKILL.md"
     },
     "marimo-notebook": {
       "source": "marimo-team/skills",
@@ -36,6 +51,46 @@
       "sourceType": "github",
       "skillPath": "SKILL.md",
       "computedHash": "c47ef2359a3329da45c3c2e6caa3c286133c2844"
+    },
+    "ponytail": {
+      "source": "DietrichGebert/ponytail",
+      "sourceType": "github",
+      "skillPath": "skills/ponytail/SKILL.md"
+    },
+    "ponytail-audit": {
+      "source": "DietrichGebert/ponytail",
+      "sourceType": "github",
+      "skillPath": "skills/ponytail-audit/SKILL.md"
+    },
+    "ponytail-debt": {
+      "source": "DietrichGebert/ponytail",
+      "sourceType": "github",
+      "skillPath": "skills/ponytail-debt/SKILL.md"
+    },
+    "ponytail-gain": {
+      "source": "DietrichGebert/ponytail",
+      "sourceType": "github",
+      "skillPath": "skills/ponytail-gain/SKILL.md"
+    },
+    "ponytail-help": {
+      "source": "DietrichGebert/ponytail",
+      "sourceType": "github",
+      "skillPath": "skills/ponytail-help/SKILL.md"
+    },
+    "ponytail-review": {
+      "source": "DietrichGebert/ponytail",
+      "sourceType": "github",
+      "skillPath": "skills/ponytail-review/SKILL.md"
+    },
+    "tufte-chart": {
+      "source": "gnurio/tufte-vdqi-plugin",
+      "sourceType": "github",
+      "skillPath": "skills/tufte-chart/SKILL.md"
+    },
+    "tufte-critique": {
+      "source": "gnurio/tufte-vdqi-plugin",
+      "sourceType": "github",
+      "skillPath": "skills/tufte-critique/SKILL.md"
     }
   }
 }

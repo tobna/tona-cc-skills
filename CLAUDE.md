@@ -7,7 +7,7 @@ in sync with `README.md` whenever a skill is added, removed, or renamed.
 
 ## Skills
 
-### Custom (`custom/*`, real files, linked into installed Claude Code and Codex CLIs)
+### Custom (`custom/*`, real files, linked into installed Claude Code and Codex CLIs and `~/.agents`)
 
 | Skill          | What it does                                                            |
 | -------------- | ---------------------------------------------------------------------- |
@@ -29,6 +29,11 @@ in sync with `README.md` whenever a skill is added, removed, or renamed.
 | `find-skills`         | Finds an existing skill for a task.                           |
 | `analyze-results`     | ML experiment results — stats, comparison tables, insights.   |
 | `openscad`            | Parametric 3D CAD with OpenSCAD — design, STL reconstruction, print export. |
+| `frontend-design`     | Pushes past generic UI toward distinctive frontends.        |
+| `humanizer`           | Strips AI-sounding tells from prose so writing reads as human. |
+| `karpathy-guidelines` | Karpathy's guidelines to cut common LLM coding mistakes.    |
+| `ponytail` (+ `ponytail-audit`/`-debt`/`-gain`/`-help`/`-review`) | Forces the laziest solution that works, plus its audit/debt/gain/review variants. |
+| `tufte-chart` / `tufte-critique` | Tufte data-viz principles for making and critiquing plots. |
 
 `openscad` carries local patches in `~/.agents/skills/openscad`: its Python scripts got PEP 723
 headers (`#!/usr/bin/env -S uv run --script`), the `*-stl-*.sh` scripts call `$PY`
@@ -39,24 +44,24 @@ patches when `openscad` changes upstream** — re-apply them after an update.
 
 ### Plugins (`plugins.sh`, `claude plugin install`)
 
-| Plugin                   | What it does                                              |
-| ------------------------ | -------------------------------------------------------- |
-| `ponytail`               | Forces the laziest solution that works.                  |
-| `frontend-design`        | Pushes past generic UI toward distinctive frontends.     |
-| `tufte-vdqi`             | Tufte data-viz principles for making/critiquing plots.   |
-| `andrej-karpathy-skills` | Karpathy's guidelines to cut common LLM coding mistakes. |
-| `humanizer`              | Strips AI-sounding tells from prose so writing reads as human. |
-| `pyright-lsp`            | Pyright language server for Python.                      |
+Only plugins that need Claude Code machinery live here now. The skill-bearing
+"plugins" (ponytail, tufte-vdqi, humanizer, frontend-design,
+andrej-karpathy-skills) moved to the third-party table above; `plugins.sh`
+uninstalls their plugin-store copies so they don't register twice.
+
+| Plugin        | What it does                        |
+| ------------- | ----------------------------------- |
+| `pyright-lsp` | Pyright language server for Python. |
 
 ## Layout
 
 | Path               | What                                                                |
 | ------------------ | ------------------------------------------------------------------ |
-| `custom/`          | Skills I authored or adapted. Symlinked live into `~/.claude/skills` if `claude` is on `PATH`, and `~/.agents/skills` if `codex` is on `PATH`. |
+| `custom/`          | Skills I authored or adapted. Symlinked live into `~/.claude/skills` if `claude` is on `PATH`, and always into `~/.agents/skills`. |
 | `CLAUDE.md` / `AGENTS.md` | Repository instructions. Edit `CLAUDE.md`; `AGENTS.md` links to it. |
-| `global/agent-instructions.md` | Shared global instructions, linked to `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md` on a full install. |
+| `global/agent-instructions.md` | Shared global instructions, linked to `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, and `~/.agents/AGENTS.md` on a full install. |
 | `skills-lock.json` | Manifest of third-party skills (name → upstream repo). No files vendored. |
-| `plugins.sh`       | Adds and updates marketplaces; installs and updates the listed plugins. Not in `skills-lock.json`. |
+| `plugins.sh`       | Adds/updates the official marketplace; installs and updates the listed plugins; uninstalls the skill-plugins that moved to `skills-lock.json`. |
 | `hooks/`           | Hook scripts. Symlinked into `~/.claude/hooks` and registered in `settings.json` by `install.sh`. |
 | `tests/`           | Hook checks. `tests/no-ai-attribution.sh` feeds commands to the hook; run it after touching the hook. |
 | `LICENSE`          | MIT for the repo. Adapted skills keep their own `LICENSE` with the original author's notice. |

@@ -40,17 +40,20 @@ when you're doing the thing it covers.
 | `find-skills`         | Finds an existing skill for a task.                                         |
 | `analyze-results`     | ML experiment results — stats, comparison tables, insights.                 |
 | `openscad`            | Parametric 3D CAD with OpenSCAD — design, STL reconstruction, print export. |
+| `frontend-design`     | Pushes past generic UI toward distinctive frontends.        |
+| `humanizer`           | Strips AI-sounding tells from prose so writing reads as human. |
+| `karpathy-guidelines` | Karpathy's guidelines to cut common LLM coding mistakes.    |
+| `ponytail` (+ `ponytail-audit`/`-debt`/`-gain`/`-help`/`-review`) | Forces the laziest solution that works, plus its audit/debt/gain/review variants. |
+| `tufte-chart` / `tufte-critique` | Tufte data-viz principles for making and critiquing plots. |
 
 ### Plugins (`plugins.sh`)
 
-| Plugin                   | What it does                                             |
-| ------------------------ | -------------------------------------------------------- |
-| `ponytail`               | Forces the laziest solution that works.                  |
-| `frontend-design`        | Pushes past generic UI toward distinctive frontends.     |
-| `tufte-vdqi`             | Tufte's data-viz principles for making or critiquing plots. |
-| `andrej-karpathy-skills` | Karpathy's guidelines to cut common LLM coding mistakes. |
-| `pyright-lsp`            | Pyright language server for Python.                      |
-| `humanizer`              | Strips AI-sounding tells from prose.                     |
+Only plugins that need Claude Code machinery live here; the skill-bearing
+"plugins" moved to the third-party skills above so every agent can use them.
+
+| Plugin        | What it does                        |
+| ------------- | ----------------------------------- |
+| `pyright-lsp` | Pyright language server for Python. |
 
 ### Hooks (`hooks/`)
 
@@ -73,7 +76,8 @@ Clone https://github.com/daniel3303/ClaudeCodeStatusLine to ~/.claude/statusline
 **Full setup via script** — custom skills, third-party skills, hooks, plugins, and the shared
 global instructions at once, for Claude Code and/or Codex (needs `npx` + `jq`). A full run
 also updates all globally installed skills, plugin marketplaces, and the plugins listed in
-`plugins.sh`:
+`plugins.sh`. Skills and the shared instructions also land in `~/.agents` (`skills/` and
+`AGENTS.md`), the cross-agent standard location, so any agent that reads it sees them too:
 
 ```bash
 git clone https://github.com/tobna/tona-cc-skills && cd tona-cc-skills && ./install.sh
@@ -81,7 +85,7 @@ git clone https://github.com/tobna/tona-cc-skills && cd tona-cc-skills && ./inst
 ```
 
 The shared instructions ([`global/agent-instructions.md`](global/agent-instructions.md)) replace
-`~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`; existing files are backed up first. Restart the
+`~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, and `~/.agents/AGENTS.md`; existing files are backed up first. Restart the
 CLI afterwards. Updates can overwrite local changes to third-party skills; the local `openscad`
 patches described in [`CLAUDE.md`](CLAUDE.md) need to be reapplied after a full run.
 
@@ -90,7 +94,7 @@ patches described in [`CLAUDE.md`](CLAUDE.md) need to be reapplied after a full 
 ```bash
 npx skills add <owner>/<repo>@<skill>   # track a third-party skill in skills-lock.json
 npx skills update -g                    # update global skills separately
-npx skills experimental_install         # restore the exact locked set
+npx skills install                     # restore the exact locked set
 ```
 
 New custom skill: `cd custom && npx skills init <name>`, write its `SKILL.md`, re-run

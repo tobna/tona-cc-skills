@@ -8,8 +8,9 @@
 # installed globally so they're active in every project. Full installs also
 # update all globally installed skills.
 # Custom skills (./custom/*) are symlinked into each agent's personal skills
-# directory so edits stay live.
-# Shared global instructions are linked to each installed agent's expected path.
+# directory, and always into ~/.agents/skills, so edits stay live everywhere.
+# Shared global instructions are linked to each installed agent's expected path
+# and to ~/.agents/AGENTS.md.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
 
@@ -47,20 +48,23 @@ if command -v claude >/dev/null 2>&1; then
 fi
 if command -v codex >/dev/null 2>&1; then
   install_agents+=(codex)
-  destinations+=("$HOME/.agents/skills")
 fi
+# ~/.agents is the cross-agent standard location; always link skills there.
+destinations+=("$HOME/.agents/skills")
+# `skills add -g` needs -a only to create the per-agent symlinks.
+agent_args=()
+if [ ${#install_agents[@]} -gt 0 ]; then agent_args=(-a "${install_agents[@]}"); fi
 
-# 1. Third-party skills from the lockfile (installed globally).
-if [ ${#install_agents[@]} -gt 0 ]; then
-  while IFS=$'\t' read -r name pkg; do
-    wanted "$name" || continue
-    echo "installing $name  ($pkg)"
-    npx --yes skills@latest add "$pkg" -g -y -a "${install_agents[@]}" >/dev/null </dev/null
-  done < <(jq -r '.skills | to_entries[] | "\(.key)\t\(.value.source)@\(.key)"' skills-lock.json)
-  if [ ${#want[@]} -eq 0 ]; then
-    echo "updating global skills"
-    npx --yes skills@latest update -g -y </dev/null
-  fi
+# 1. Third-party skills from the lockfile (installed globally, agent-independent;
+#    -a only adds the per-agent symlinks for detected CLIs).
+while IFS=$'\t' read -r name pkg; do
+  wanted "$name" || continue
+  echo "installing $name  ($pkg)"
+  npx --yes skills@latest add "$pkg" -g -y ${agent_args[@]+"${agent_args[@]}"} >/dev/null </dev/null
+done < <(jq -r '.skills | to_entries[] | "\(.key)\t\(.value.source)@\(.key)"' skills-lock.json)
+if [ ${#want[@]} -eq 0 ]; then
+  echo "updating global skills"
+  npx --yes skills@latest update -g -y </dev/null
 fi
 
 # 2. Custom skills symlinked into each installed agent's skills directory.
@@ -89,6 +93,8 @@ if [ ${#want[@]} -eq 0 ]; then
   if command -v codex >/dev/null 2>&1; then
     link_instructions "$instructions" "${CODEX_HOME:-$HOME/.codex}/AGENTS.md"
   fi
+  # Cross-agent global instructions location.
+  link_instructions "$instructions" "$HOME/.agents/AGENTS.md"
 fi
 
 # 4. Hooks symlinked into ~/.claude/hooks and registered in settings.json
